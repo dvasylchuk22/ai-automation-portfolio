@@ -1,6 +1,6 @@
 # Case study: a personal AI assistant for a C-level leader
 
-Built together with the leader I work for. The code and all data stay on her machine; this page describes the design only.
+Built together with the leader I work for. The code and all data stay on the leader's machine; this page describes the design only.
 
 ## The problem
 
@@ -11,8 +11,8 @@ Around 200 incoming threads a day across messengers, email and calendar. Commitm
 - **One task register.** Every task is extracted from a real message, email or meeting note and keeps a quote of that source. No evidence, no task.
 - **Daily brief.** Today's top 5, this week, deadlines, what to delegate (with a ready hand-off message), what to drop.
 - **Lanes.** A task stays with the leader only if the next step can only be hers; everything else goes to *team*, *waiting* or *watch*.
-- **Drafts, never sends.** Replies and hand-offs are drafts on a review page; she sends them herself.
-- **Mandatory checks** for known blind spots: her own promises, decisions waiting on her for more than 7 days, important relationships gone quiet.
+- **Drafts, never sends.** Replies and hand-offs are drafts on a review page; the leader sends them personally.
+- **Mandatory checks** for known blind spots: the leader's own promises, decisions waiting on the leader for more than 7 days, important relationships gone quiet.
 
 ## How it is built
 
