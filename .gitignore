@@ -1,0 +1,11 @@
+node_modules/
+.env
+.dev.vars
+.wrangler/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.state/
+.gtd-config.json
+.DS_Store
+.state-test/

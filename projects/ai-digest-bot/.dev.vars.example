@@ -1,0 +1,8 @@
+# Скопіюйте у .dev.vars для локального запуску (npm run dev). Не комітьте .dev.vars!
+GEMINI_API_KEY=
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_WEBHOOK_SECRET=
+ADMIN_CHAT_ID=
+CHANNEL_ID=
+ADMIN_KEY=
+YOUTUBE_API_KEY=

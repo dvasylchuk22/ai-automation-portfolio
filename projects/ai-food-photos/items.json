@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "krylca",
+    "title": "Курячі крильця",
+    "look": "glossy golden-brown chicken wings with crispy skin and a light paprika spice rub, arranged in one layer"
+  },
+  {
+    "slug": "kartoplia-dolky",
+    "title": "Картопля дольками",
+    "look": "golden roasted potato wedges with crispy edges and visible skin, lightly seasoned with black pepper and salt"
+  },
+  {
+    "slug": "fri",
+    "title": "Картопля фрі",
+    "look": "thin golden crispy homemade french fries, slightly uneven, piled loosely"
+  },
+  {
+    "slug": "gomilky",
+    "title": "Курячі гомілки",
+    "look": "chicken drumsticks with deep golden crispy skin and a light garlic-herb seasoning baked on"
+  }
+]

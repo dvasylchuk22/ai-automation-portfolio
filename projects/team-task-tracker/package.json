@@ -1,0 +1,7 @@
+{
+  "name": "team-task-tracker",
+  "private": true,
+  "scripts": {
+    "test": "node tests/core.test.js && node tests/flow.test.js && node tests/cli.test.js && node tests/connect.test.js"
+  }
+}

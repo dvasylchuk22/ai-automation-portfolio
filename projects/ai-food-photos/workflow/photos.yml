@@ -1,0 +1,32 @@
+# Copy to .github/workflows/photos.yml in a standalone repo to run it.
+name: photos
+on:
+  push:
+    paths: ['run.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: photos
+  cancel-in-progress: false
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install requests pillow numpy
+      - run: python generate_ai.py
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - if: always()
+        run: |
+          git config user.name "photos-bot"
+          git config user.email "photos-bot@users.noreply.github.com"
+          git add photos/ logs/ redo.txt 2>/dev/null || git add photos/ logs/ || true
+          git commit -m "Фото: $(date -u +%FT%TZ)" || echo "нічого нового"
+          git pull --rebase || true
+          git push

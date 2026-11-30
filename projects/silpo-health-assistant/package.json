@@ -1,0 +1,24 @@
+{
+  "name": "silpo-health-assistant",
+  "version": "0.1.0",
+  "description": "Агентний сервіс персоналізованого харчування на базі MCP «Сільпо» (Silpo AI Factory hackathon)",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "test": "jest"
+  },
+  "dependencies": {
+    "cookie-session": "^2.1.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "node-fetch": "^2.7.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

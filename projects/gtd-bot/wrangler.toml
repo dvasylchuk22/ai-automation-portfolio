@@ -1,0 +1,16 @@
+name = "gtd-bot"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+# П'ятниця 20:00 і щодня 08:30 за Києвом.
+# Cloudflare рахує в UTC, тому по дві години (літній/зимовий час) — код сам перевіряє київський час.
+[triggers]
+crons = ["0 17,18 * * 5", "30 5,6 * * *"]
+
+# Заповнюється автоматично скриптом `npm run setup`
+[vars]
+TASKS_DB = ""
+REVIEWS_DB = ""
+CHAT_ID = ""
+GEMINI_MODEL = "gemini-3.8-flash"
+MORNING_BRIEF = "on"

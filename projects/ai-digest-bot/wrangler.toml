@@ -1,0 +1,31 @@
+name = "ai-digest-bot"
+main = "src/index.ts"
+compatibility_date = "2026-09-01"
+
+# Час у UTC. У вересні Київ = UTC+3, тож 06:00 UTC = 09:00 Київ, 12:00 UTC = 15:00 Київ.
+# Три етапи з інтервалом 10 хв: збір -> оцінка -> підготовка постів. Два заходи на добу: 9:00 і 15:00 Київ.
+[triggers]
+crons = ["0 6,12 * * *", "10 6,12 * * *", "20 6,12 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ai-digest"
+database_id = "<YOUR_D1_DATABASE_ID>"
+
+[vars]
+# review = кандидати приходять вам у приватний чат з кнопками; auto = одразу в канал
+MODE = "review"
+# Конкретні назви моделей (не аліаси): флагманські flash-моделі (gemini-3.6-flash і т.п.) мають дуже малу
+# безкоштовну денну квоту (спостерігали вичерпання вже після ~6-8 запитів за тест 2026-09-23).
+# При 16 постах/добу (по 8×2 заходи), де стаття = 2 виклики DEEP_MODEL, флагманської квоти не вистачить —
+# тож DEEP_MODEL теж на flash-lite: більша безкоштовна квота, стабільніше, трохи простіші формулювання.
+# Якщо захочете повернути якість gemini-3.6-flash — підключіть білінг в AI Studio і поверніть тут.
+SCORING_MODEL = "gemini-flash-lite-latest"
+DEEP_MODEL = "gemini-flash-lite-latest"
+# Щоб пустити запити через Cloudflare AI Gateway, замініть на:
+# https://gateway.ai.cloudflare.com/v1/<ACCOUNT_ID>/<GATEWAY_NAME>/google-ai-studio/v1beta
+GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
+MIN_SCORE = "7.5"      # мінімальний бал (0-10), нижче — не постимо
+DAILY_MAX = "16"       # максимум постів на добу (2 заходи по 8)
+PER_RUN_MAX = "8"      # максимум постів за один запуск
+MAX_TO_SCORE = "60"    # скільки елементів максимум оцінювати за раз (економія квоти Gemini)

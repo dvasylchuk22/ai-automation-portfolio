@@ -1,0 +1,8 @@
+node_modules/
+.env
+tokens.json
+mcp-tools.json
+secrets-scan.json
+*.log
+coverage/
+.DS_Store

@@ -1,0 +1,117 @@
+{
+  "silpo_list_branches": {
+    "branches": [
+      {
+        "branchId": "branch-lviv-lychakivska",
+        "name": "Сільпо на Личаківській",
+        "address": "вул. Личаківська, 25, Львів",
+        "hasPickup": true,
+        "hasNovaPoshta": false
+      },
+      {
+        "branchId": "branch-kyiv-obolon",
+        "name": "Сільпо на Оболоні",
+        "address": "просп. Оболонський, 1, Київ",
+        "hasPickup": true,
+        "hasNovaPoshta": true
+      },
+      {
+        "branchId": "branch-odesa-fontanska",
+        "name": "Сільпо на Фонтанській дорозі",
+        "address": "Фонтанська дорога, 15, Одеса",
+        "hasPickup": true,
+        "hasNovaPoshta": false
+      }
+    ]
+  },
+
+  "silpo_get_time_slots": {
+    "timeslots": [
+      { "start": "2026-09-14T18:00:00Z", "end": "2026-09-14T19:00:00Z", "available": true },
+      { "start": "2026-09-14T19:00:00Z", "end": "2026-09-14T20:00:00Z", "available": true },
+      { "start": "2026-09-15T09:00:00Z", "end": "2026-09-15T10:00:00Z", "available": true }
+    ]
+  },
+
+  "silpo_find_address": {
+    "success": true,
+    "summary": "Found 1 address",
+    "addresses": [
+      {
+        "address": "Київ, вулиця Хрещатик, 1",
+        "city": "Київ",
+        "street": "вулиця Хрещатик",
+        "houseNumber": "1",
+        "district": "Центр",
+        "latitude": 50.4501,
+        "longitude": 30.5234
+      }
+    ]
+  },
+
+  "silpo_get_available_delivery_types": {
+    "success": true,
+    "summary": "Found 2 delivery options",
+    "options": [
+      { "deliveryType": "DeliveryHome", "branchId": "branch-kyiv-obolon", "description": "Regular delivery (groceries, fresh products)" },
+      { "deliveryType": "SelfPickup", "branchId": null, "description": "Self pickup from a Silpo store" }
+    ]
+  },
+
+  "silpo_get_my_shopping_cart": {
+    "success": true,
+    "exists": false,
+    "shoppingCartId": null
+  },
+
+  "silpo_create_shopping_cart": {
+    "success": true,
+    "summary": "Shopping cart created",
+    "shoppingCartId": "mock-cart-1111-2222-3333"
+  },
+
+  "silpo_clear_shopping_cart": {
+    "success": true,
+    "summary": "Shopping cart cleared"
+  },
+
+  "silpo_update_shopping_cart": {
+    "success": true,
+    "summary": "Shopping cart updated",
+    "shoppingCartId": "mock-cart-1111-2222-3333"
+  },
+
+  "silpo_get_shopping_cart_by_id": {
+    "success": true,
+    "cart": {
+      "id": "mock-cart-1111-2222-3333",
+      "deliveryType": "SelfPickup",
+      "timeslot": { "start": "2026-09-14T18:00:00Z", "end": "2026-09-14T19:00:00Z" },
+      "address": {
+        "addressType": "self-pickup",
+        "latitude": "49.8",
+        "longitude": "24.0",
+        "city": "Львів",
+        "street": "вул. Личаківська, 25"
+      },
+      "shipments": [
+        { "id": "mock-cart-1111-2222-3333", "companyId": "mock-company", "branchId": "branch-lviv-lychakivska", "products": [] }
+      ],
+      "calculation": { "total": 0, "totalAfterDiscounts": 0, "subTotal": 0, "subDiscount": 0, "productsTotal": 0 }
+    },
+    "loyalty": { "bonusAvailable": 45, "bonusTotal": 45, "bonusRequested": null, "isEnabled": true },
+    "checkoutWebLink": "https://silpo.ua/checkout/mock-cart-1111-2222-3333",
+    "checkoutMobileLink": "silpoapp://checkout/mock-cart-1111-2222-3333"
+  },
+
+  "silpo_get_my_food_restrictions": {
+    "allergies": [],
+    "diet": "none"
+  },
+
+  "silpo_get_my_profile": {
+    "firstName": "Гість",
+    "lastName": "Демо",
+    "birthDate": "1996-05-14"
+  }
+}
