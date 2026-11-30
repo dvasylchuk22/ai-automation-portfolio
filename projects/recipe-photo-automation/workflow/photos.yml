@@ -1,0 +1,118 @@
+name: Фото страв
+
+# test  — кілька фото в samples/ цього репозиторію (у проєкт нічого не йде);
+# batch — наступні рецепти без фото → один PR у <OWNER>/<APP_REPO> (гілка photos/cloudflare).
+# Безкоштовна квота Cloudflare скидається о 00:00 UTC, тож щоденний запуск — о 00:30 UTC.
+on:
+  push:
+    branches: [main]
+    paths: [generate.py, test-slugs.txt, .github/workflows/photos.yml]
+  schedule:
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: test або batch
+        default: batch
+      count:
+        description: скільки фото (batch)
+        default: '120'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: photos
+  cancel-in-progress: false
+
+env:
+  MISE_REPO: <OWNER>/<APP_REPO>
+  PHOTO_BRANCH: photos/cloudflare
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Режим
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then echo "mode=test" >> "$GITHUB_OUTPUT";
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT";
+          else echo "mode=batch" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Репозиторій проєкту
+        env:
+          TOKEN: ${{ secrets.MISE_REPO_TOKEN }}
+        run: |
+          git clone --depth 50 "https://x-access-token:${TOKEN}@github.com/${MISE_REPO}.git" mise
+          cd mise
+          git config user.name "mealmi-photos"
+          git config user.email "<BOT_EMAIL>"
+          if [ "${{ steps.mode.outputs.mode }}" = "batch" ] && git ls-remote --exit-code --heads origin "$PHOTO_BRANCH" >/dev/null; then
+            git fetch --depth 50 origin "$PHOTO_BRANCH"
+            git checkout -b "$PHOTO_BRANCH" FETCH_HEAD
+            git merge --no-edit -X ours origin/main || true
+          else
+            git checkout -b "$PHOTO_BRANCH"
+          fi
+          cp backend/public/photos/ai-photos.json ../ai-photos.before.json 2>/dev/null || echo '{}' > ../ai-photos.before.json
+          git show origin/main:backend/public/photos/ai-photos.json > ../ai-photos.main.json 2>/dev/null || echo '{}' > ../ai-photos.main.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Каталог рецептів
+        working-directory: mise
+        run: |
+          npm ci --no-audit --no-fund -w packages/shared -w backend --include-workspace-root
+          npm run build:shared
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet requests pillow
+
+      - name: Генерація
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN_2: ${{ secrets.CLOUDFLARE_API_TOKEN_2 }}
+          CLOUDFLARE_ACCOUNT_ID_2: ${{ secrets.CLOUDFLARE_ACCOUNT_ID_2 }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ "${{ steps.mode.outputs.mode }}" = "test" ]; then
+            python generate.py --mise mise --mode test --slugs $(cat test-slugs.txt)
+          else
+            python generate.py --mise mise --mode batch --count "${{ inputs.count || '120' }}"
+          fi
+          cat summary.json >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Тест — зберегти зразки тут
+        if: steps.mode.outputs.mode == 'test'
+        run: |
+          git config user.name "mealmi-photos"
+          git config user.email "<BOT_EMAIL>"
+          git rm -q --cached -r samples 2>/dev/null || true
+          git add samples
+          git commit -m "Зразки фото (тест)" || exit 0
+          git push
+
+      - name: Партія — PR у проєкт
+        if: steps.mode.outputs.mode == 'batch'
+        env:
+          GH_TOKEN: ${{ secrets.MISE_REPO_TOKEN }}
+        run: |
+          cd mise
+          git add backend/public/photos
+          if git diff --cached --quiet; then echo "нових фото немає"; exit 0; fi
+          N=$(python3 -c "import json;print(len(json.load(open('../summary.json'))['done']))")
+          git commit -m "Фото страв: +$N (Cloudflare FLUX.2 klein)"
+          git push origin "$PHOTO_BRANCH"
+          cd ..
+          python3 -c "import json;m=json.load(open('mise/backend/public/photos/ai-photos.json'));b=json.load(open('ai-photos.main.json'));json.dump([s for s in m if s not in b],open('added.json','w'))"
+          python3 pr_body.py mise "$PHOTO_BRANCH" "$MISE_REPO" > body.md
+          PR=$(gh pr list --repo "$MISE_REPO" --head "$PHOTO_BRANCH" --state open --json number --jq '.[0].number')
+          if [ -n "$PR" ]; then gh pr edit "$PR" --repo "$MISE_REPO" --body-file body.md;
+          else gh pr create --repo "$MISE_REPO" --base main --head "$PHOTO_BRANCH" --title "Реалістичні фото страв (автоматично)" --body-file body.md; fi

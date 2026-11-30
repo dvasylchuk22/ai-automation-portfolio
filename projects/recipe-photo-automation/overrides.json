@@ -1,0 +1,10 @@
+{
+ "khachapuri-imeretian": {
+  "look": "One large round flatbread that is fully CLOSED: smooth golden-brown top crust with no cheese on the surface; two wedges cut and pulled slightly apart so the melted white stretchy sulguni filling shows only inside the cut; no egg; nothing on top.",
+  "check_note": "Imeretian khachapuri is a CLOSED flatbread: cheese only inside, top covered with dough crust. An open top with cheese on the surface, a boat shape or an egg is wrong."
+ },
+ "cabbage-soup-fresh": {
+  "look": "Light orange-red broth (from a little tomato paste) with shredded fresh white cabbage, potato cubes, carrot and beef pieces, a little dill on top.",
+  "check_note": "An orange-red tint of the broth is correct because tomato paste is a listed ingredient."
+ }
+}

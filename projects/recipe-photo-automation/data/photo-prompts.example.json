@@ -1,0 +1,26 @@
+{
+ "intro": "Generate exactly ONE photograph: a single image of a single dish, not a collage, grid or set of images.",
+ "style": "STYLE — copy the attached reference photo exactly: same camera angle (about 40 degrees from above), same distance and framing, the dish in the centre taking about one third of the frame width, the same muted sage-green linen tablecloth filling the whole frame, the same soft daylight from the upper left with the same soft window-shadow pattern in the top-left corner, the same calm muted colours and matte ceramics. NO napkin, towel or any other textile except the tablecloth. No text, captions, labels, numbers or file names anywhere in the image. No cutlery, no other dishes, no raw ingredients around, no people, no hands, no text, no logo. The food looks freshly cooked and appetizing, with rich natural colour and visible texture. Realistic editorial home-cooking photo. High resolution, sharp focus, fine natural texture. Landscape 4:3.",
+ "items": [
+  {
+   "slug": "hummus",
+   "title": "Хумус",
+   "head": "Dish: «Хумус» (hummus), Middle Eastern home cooking, one serving, ready to eat.\nServed in a small matte off-white ceramic bowl.\nThe dish is made only from: chickpeas (canned), tahini, lemon, garlic. Do not add any other food, garnish, herbs, seeds, nuts, sauce, sour cream or side dish."
+  },
+  {
+   "slug": "garlic-shrimp",
+   "title": "Креветки з часником",
+   "head": "Dish: «Креветки з часником» (garlic shrimp), European home cooking, one serving, ready to eat.\nServed in a flat matte off-white ceramic plate.\nThe dish is made only from: shrimp, butter, garlic, lemon, parsley. Do not add any other food, garnish, herbs, seeds, nuts, sauce, sour cream or side dish."
+  },
+  {
+   "slug": "vegetable-stew",
+   "title": "Овочеве рагу",
+   "head": "Dish: «Овочеве рагу» (vegetable stew), Ukrainian home cooking, one serving, ready to eat.\nServed in a shallow matte off-white ceramic bowl.\nThe dish is made only from: zucchini, potato, carrot, onion, bell pepper, tomato. Do not add any other food, garnish, herbs, seeds, nuts, sauce, sour cream or side dish."
+  },
+  {
+   "slug": "red-lentil-soup",
+   "title": "Суп із червоної сочевиці з зірою",
+   "head": "Dish: «Суп із червоної сочевиці з зірою» (red lentil soup), Middle Eastern home cooking, one serving, ready to eat.\nServed in the same matte off-white ceramic soup bowl as in the reference.\nThe dish is made only from: red lentils, carrot, onion, tomato paste, lemon. Do not add any other food, garnish, herbs, seeds, nuts, sauce, sour cream or side dish."
+  }
+ ]
+}
